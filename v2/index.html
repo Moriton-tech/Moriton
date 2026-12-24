@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>М систем 2 · туршилт</title>
+<style>
+:root{--bg:#f3f1ec;--card:#fff;--ink:#1d2733;--mute:#6b7683;--line:#e3dfd6;--acc:#24476b;--acc2:#e8eef5;--ok:#3f7d5c;--warn:#b98524;--bad:#a8553d}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+#app{height:100dvh;max-width:760px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+section{display:none;flex:1;min-height:0;flex-direction:column}
+section.on{display:flex}
+h1{font-size:22px;margin:0}
+.sub{color:var(--mute);font-size:13px}
+.center{justify-content:center;gap:14px;max-width:380px;width:100%;margin:0 auto}
+.seg{display:flex;background:#e6e2d9;border-radius:999px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;padding:8px 6px;border-radius:999px;font:inherit;font-size:14px;color:var(--mute)}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:600;background:var(--acc);color:#fff}
+.btn.ghost{background:var(--acc2);color:var(--acc)}
+.btn.sm{padding:7px 10px;font-size:13px}
+.btn:disabled{opacity:.5}
+.msg{min-height:20px;font-size:14px;color:var(--bad)}
+header{display:flex;align-items:center;gap:10px;padding:10px 0 8px}
+header .who{flex:1;min-width:0}
+header .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel{display:none;flex:1;min-height:0;flex-direction:column;gap:8px;padding-top:10px}
+.panel.on{display:flex}
+.list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:10px}
+.pull{text-align:center;color:var(--mute);font-size:13px;height:0;overflow:hidden;transition:height .15s}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.row .g{flex:1;min-width:0}
+.row b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--acc2);color:var(--acc);white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--ok)}
+.dot.yellow{background:var(--warn)}.dot.red{background:var(--bad)}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.box h3{margin:0 0 8px;font-size:15px}
+.bar{height:8px;background:#e6e2d9;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:14px}
+.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.good{color:var(--ok)}.badc{color:var(--bad)}
+#sheet{position:fixed;inset:0;background:rgba(20,26,34,.35);display:none;align-items:flex-end;justify-content:center}
+#sheet.on{display:flex}
+#sheet .in{background:var(--bg);width:100%;max-width:760px;height:88dvh;border-radius:18px 18px 0 0;padding:14px;display:flex;flex-direction:column;gap:8px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="s-load" class="on center"><div class="sub" style="text-align:center">Ачаалж байна…</div></section>
+
+  <section id="s-login" class="center">
+    <div><h1>Морьтон эмнэлэг</h1><div class="sub">М систем 2 · туршилтын хувилбар</div></div>
+    <div class="seg" id="lg-seg"><button data-m="in" class="on">Нэвтрэх</button><button data-m="up">Бүртгүүлэх</button></div>
+    <input id="lg-phone" inputmode="numeric" autocomplete="username" placeholder="Утасны дугаар" maxlength="12">
+    <input id="lg-pass" type="password" autocomplete="current-password" placeholder="Нууц үг">
+    <button class="btn" id="lg-go">Нэвтрэх</button>
+    <div class="msg" id="lg-msg"></div>
+    <div class="sub" id="lg-hint"></div>
+  </section>
+
+  <section id="s-wait" class="center">
+    <h1>Бүртгэл хүлээн авлаа</h1>
+    <div>Админ таныг ажилтны жагсаалттай холбосны дараа систем нээгдэнэ. Түр хүлээнэ үү.</div>
+    <div class="sub" id="wt-phone"></div>
+    <button class="btn" id="wt-check">Дахин шалгах</button>
+    <button class="btn ghost" id="wt-out">Гарах</button>
+  </section>
+
+  <section id="s-main">
+    <header><div class="who"><b id="me-name"></b><span class="sub" id="me-org"></span></div><button class="btn ghost sm" id="me-out">Гарах</button></header>
+    <div class="seg" id="tabs"><button data-t="wait" class="on">Хүлээлэг</button><button data-t="horse">Адуу</button><button data-t="admin" id="tab-admin" hidden>Админ</button></div>
+
+    <div class="panel on" id="p-wait"><div class="pull"></div><div class="list" id="wait-list"></div></div>
+
+    <div class="panel" id="p-horse">
+      <input id="hs-q" type="search" placeholder="Адууны нэр, эзэн, утас, чип…" autocomplete="off">
+      <div class="list" id="hs-list"><div class="empty">Хайх үгээ бичнэ үү</div></div>
+    </div>
+
+    <div class="panel" id="p-admin"><div class="pull"></div><div class="list" id="ad-list">
+      <div class="box"><h3>Шинэ бүртгэл</h3><div id="ad-pending"></div></div>
+      <div class="box"><h3>Одоо байгаа дата</h3><div class="kv" id="ad-counts"></div></div>
+      <div class="box"><h3>Хуучин М системээс дата оруулах</h3>
+        <div class="sub">Хуучин системийн «Бүх дата татах» файлыг (moriton_full_backup_….json) сонгоно. Хуучин систем өөрчлөгдөхгүй. Дахин оруулахад давхардахгүй.</div>
+        <input type="file" id="im-file" accept=".json,application/json" style="margin-top:8px">
+        <div id="im-out"></div>
+      </div>
+    </div></div>
+  </section>
+</div>
+<div id="sheet"><div class="in"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1;min-width:0" id="sh-head"></div><button class="btn ghost sm" id="sh-x">Хаах</button></div><div class="list" id="sh-body"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="mt_transform.js?v=2.0.0"></script>
+<script src="app.js?v=2.0.0"></script>
+</body>
+</html>
