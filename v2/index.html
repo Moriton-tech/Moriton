@@ -4,242 +4,181 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>М систем 2 · туршилт</title>
+<title>Морьтон Адууны Төв · М систем 2</title>
+<link rel="icon" href="../icons/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20261118a">
 <style>
-:root{--bg:#f3f1ec;--card:#fff;--ink:#1d2733;--mute:#6b7683;--line:#e3dfd6;--acc:#24476b;--acc2:#e8eef5;--ok:#3f7d5c;--ok2:#e4f0e9;--warn:#b98524;--warn2:#f6ecd6;--bad:#a8553d;--bad2:#f3e2db}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
-#app{height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
-section{display:none;flex:1;min-height:0;flex-direction:column}
-section.on{display:flex}
-h1{font-size:22px;margin:0}
-.sub{color:var(--mute);font-size:13px}
-.center{justify-content:center;gap:14px;max-width:380px;width:100%;margin:0 auto}
-.seg{display:flex;background:#e6e2d9;border-radius:999px;padding:3px;gap:3px;flex:none}
-.seg button{flex:1;border:0;background:none;padding:8px 6px;border-radius:999px;font:inherit;font-size:14px;color:var(--mute);white-space:nowrap}
-.seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.seg.scroll{overflow-x:auto;scrollbar-width:none}
-.seg.scroll::-webkit-scrollbar{display:none}
-.seg.scroll button{flex:1 0 auto;padding:8px 12px}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink);min-width:0}
-textarea{resize:none;display:block}
-label{display:block;font-size:13px;color:var(--mute)}
-label>input,label>select,label>textarea{margin-top:3px;color:var(--ink)}
-.btn{border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:600;background:var(--acc);color:#fff}
-.btn.ghost{background:var(--acc2);color:var(--acc)}
-.btn.sm{padding:7px 10px;font-size:13px}
-.btn:disabled{opacity:.5}
-.msg{min-height:20px;font-size:14px;color:var(--bad)}
-header{display:flex;align-items:center;gap:10px;padding:10px 0 8px}
-header .who{flex:1;min-width:0}
-header .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.panel{display:none;flex:1;min-height:0;flex-direction:column;gap:8px;padding-top:10px}
-.panel.on{display:flex}
-.list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:10px}
-.pull{text-align:center;color:var(--mute);font-size:13px;height:0;overflow:hidden;transition:height .15s;flex:none}
-.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
-.row .g{flex:1;min-width:0}
-.row b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row small{color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .rt{display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex:none}
-.tag{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--acc2);color:var(--acc);white-space:nowrap;font-weight:400}
-.tag.ok{background:var(--ok2);color:var(--ok)}.tag.warm{background:var(--warn2);color:#7d5a14}.tag.bad{background:var(--bad2);color:var(--bad)}
-.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--ok)}
-.dot.yellow{background:var(--warn)}.dot.red{background:var(--bad)}
-.empty{text-align:center;color:var(--mute);padding:30px 10px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
-.box h3{margin:0 0 8px;font-size:15px;display:flex;gap:8px;align-items:center}
-.box h3 .tag{margin-left:auto}
-.bar{height:8px;background:#e6e2d9;border-radius:99px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;width:0;background:var(--acc)}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px}
-.kv span:nth-child(odd){color:var(--mute)}
-.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
-.good{color:var(--ok)}.badc{color:var(--bad)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.stack>*+*{margin-top:8px}
-.frow{display:flex;gap:8px;align-items:center;flex:none}
-.frow>*{flex:1}.frow>.btn{flex:none}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
-.acts .btn{flex:1 1 140px}
-.foot{display:flex;gap:8px;padding:8px 0 10px;flex:none}
-.foot .btn{flex:1}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;color:var(--ink)}
-.chip.on{background:var(--warn2);border-color:var(--warn);font-weight:600}
-.line{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
-.line .g{flex:1;min-width:0;font-size:14px}
-.line>input{width:110px;flex:none;text-align:right;padding:8px 10px}
-.line.col{display:block}
-.line.col>input{width:100%;text-align:left}
-.line.col .lh{display:flex;gap:8px;align-items:center;margin-bottom:6px}
-.line.col input{padding:8px 10px;font-size:14px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
-.tile span{display:block;font-size:13px;color:var(--mute)}
-.tile b{display:block;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile small{color:var(--mute);font-size:12px}
-.bars{display:flex;align-items:stretch;gap:2px;height:120px;border-bottom:1px solid var(--line)}
-.bars .c{flex:1;min-width:0;display:flex;align-items:flex-end;cursor:pointer}
-.bars .c i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}
-.bars .c.on i,.bars .c:hover i{background:#3a6a9c}
-.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:3px}
-.rank{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;font-size:14px;align-items:center}
-.rank .nm{min-width:0;overflow-wrap:anywhere}
-.rank .ct{color:var(--mute);text-align:right;font-size:13px;white-space:nowrap}
-.rank .am{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rank i{grid-column:1/-1;height:4px;border-radius:0 4px 4px 0;background:var(--acc);margin-bottom:6px}
-details summary{font-size:13px;color:var(--acc);margin-top:8px;cursor:pointer}
-#sheet,#ask{position:fixed;inset:0;background:rgba(20,26,34,.35);display:none;align-items:flex-end;justify-content:center}
-#sheet.on,#ask.on{display:flex}
-#sheet .in{background:var(--bg);width:100%;max-width:760px;height:88dvh;border-radius:18px 18px 0 0;padding:14px;display:flex;flex-direction:column;gap:8px}
-#ask{align-items:center;padding:16px;z-index:5}
-#ask .in{background:var(--card);border-radius:16px;padding:16px;width:100%;max-width:400px}
-#ask .in>*+*{margin-top:12px}
-#toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:92vw;display:none;z-index:9;text-align:center}
-#toast.on{display:block}
-#toast.bad{background:var(--bad)}
-a{color:var(--acc)}
+.scr{display:none}.scr.on{display:flex}#s-main.on{display:block}
 [hidden]{display:none!important}
-@media(max-width:520px){.grid4{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:1fr 1fr}.tile.wide{grid-column:1/-1}}
-@media(min-width:900px){
-#app{padding-left:28px;padding-right:28px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
-#tabs,#dx-seg,#da-seg,#rg-seg{align-self:flex-start}
-#tabs button,#dx-seg button,#da-seg button,#rg-seg button{padding:9px 24px}
-#wait-list,#dx-list,#hi-list,#hs-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:8px;align-content:start}
-#wait-list .row,#dx-list .row,#hi-list .row,#hs-list .row{margin-bottom:0}
-.list>.empty{grid-column:1/-1}
-#ad-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:10px;align-content:start}
-#ad-list .box{margin-bottom:0}
-#p-hist .frow,#hi-q,#hs-q{max-width:640px}
-#sheet{align-items:center}
-#sheet .in{max-width:860px;height:86dvh;border-radius:18px}
-}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.scroll{overflow-y:auto;max-height:calc(100dvh - var(--off,230px))}
+.kvg{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.kvg .k,.k{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.kvg .v{font-weight:700;overflow-wrap:anywhere}
+.say{background:var(--input);border-radius:10px;padding:9px 12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:3px}
+.sec{margin-top:14px}.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+.msg{color:var(--red);font-weight:700;font-size:12.5px;min-height:18px;margin-top:6px}
+.ln{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)}.ln:last-child{border-bottom:0}.ln .g{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}.ln .inp{padding:6px 9px;font-size:13px}.ln .pr{width:120px;text-align:right}
+.ln.void{opacity:.55;text-decoration:line-through}
+.pick{display:flex;gap:6px;flex-wrap:wrap}.pick button{border:1.5px solid var(--border);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--text)}.pick button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.ni{border-top:0;border-right:0;border-bottom:0;background:none;width:100%;font:inherit;text-align:left}
+.ni-badge:empty{display:none}
+.bsel{background:var(--navy2);color:#fff;border:1.5px solid var(--navy3);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;max-width:210px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--border)}.bars .c{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;min-width:0}.bars i{display:block;width:100%;max-width:46px;background:#2f6f94;border-radius:4px 4px 0 0}.bars .c.on i,.bars .c:hover i{background:var(--navy)}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+.rank{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px 12px;font-size:13px}.rank .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rank .ct{color:var(--muted);text-align:right}.rank .am{text-align:right;font-weight:700}.rank i{grid-column:1/-1;height:5px;border-radius:3px;background:#2f6f94;margin-bottom:6px;justify-self:start}
+.steps{font-size:12.5px;line-height:1.7}.thumbs{display:flex;flex-wrap:wrap;gap:8px}.thumbs img{max-width:100%;max-height:340px;border-radius:8px;border:1px solid var(--border)}
+#ask{position:fixed;inset:0;background:rgba(2,36,56,.55);z-index:3000;display:none;align-items:center;justify-content:center;padding:16px}#ask.on{display:flex}#ask .card{width:100%;max-width:430px}#ask-t{font-weight:700;font-size:15px;margin-bottom:10px;line-height:1.45}
+.good{color:var(--green)}.badc{color:var(--red)}.bar{height:8px;background:var(--input);border-radius:4px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;width:0;background:var(--orange)}
+#toast{top:74px;bottom:auto;right:auto;left:50%;transform:translate(-50%,-14px)}#toast.show{transform:translate(-50%,0)}#toast:not(.show){pointer-events:none}#lb-seg .tab{padding:8px 6px;font-size:12px}
+.lnk{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:0}
+tr.click{cursor:pointer}tr.click:hover td,tr.sel td{background:var(--orange-soft)}
+@media(max-width:900px){.two{grid-template-columns:1fr}.scroll{max-height:none}}
+@media(max-width:700px){.sb{display:flex;width:auto;flex-direction:row;overflow-x:auto;flex-shrink:0}.sb-section{display:none}.sb-list{display:flex;padding:4px}.ni{width:auto;white-space:nowrap}.ni-label{overflow:visible}.ni-icon{display:none}.body{flex-direction:column;padding-bottom:0}#ex-tabs .tab{padding:8px 8px}.hdr-stats{display:none}.bsel{max-width:120px}}
 </style>
 </head>
 <body>
-<div id="app">
-  <section id="s-load" class="on center"><div class="sub" style="text-align:center">Ачаалж байна…</div></section>
+<div id="s-load" class="login-bd scr on"><div class="login-card">Ачаалж байна…</div></div>
 
-  <section id="s-login" class="center">
-    <div><h1>Морьтон эмнэлэг</h1><div class="sub">М систем 2 · туршилтын хувилбар</div></div>
-    <div class="seg" id="lg-seg"><button data-m="in" class="on">Нэвтрэх</button><button data-m="up">Бүртгүүлэх</button></div>
-    <input id="lg-phone" inputmode="numeric" autocomplete="username" placeholder="Утасны дугаар" maxlength="12">
-    <input id="lg-pass" type="password" autocomplete="current-password" placeholder="Нууц үг">
-    <button class="btn" id="lg-go">Нэвтрэх</button>
-    <div class="msg" id="lg-msg"></div>
-    <div class="sub" id="lg-hint"></div>
-  </section>
+<div id="s-login" class="login-bd scr"><div class="login-card">
+  <div class="login-logo"></div><div class="login-name">Морьтон Адууны Төв</div><div class="login-sub">Эмнэлгийн удирдлагын нэгдсэн систем</div>
+  <div class="tabs" id="lg-seg"><button class="tab on active" data-m="in">Нэвтрэх</button><button class="tab" data-m="up">Бүртгүүлэх</button></div>
+  <div class="login-form" style="margin-top:14px;text-align:left">
+    <div class="fld"><label for="lg-phone">Утасны дугаар</label><input class="inp" id="lg-phone" inputmode="numeric" autocomplete="username" maxlength="12"></div>
+    <div class="fld" style="margin-top:10px"><label for="lg-pass">Нууц үг</label><input class="inp" id="lg-pass" type="password" autocomplete="current-password"></div>
+    <button class="btn btn-p" id="lg-go" style="width:100%;margin-top:14px;padding:12px;font-size:14px">Нэвтрэх</button>
+    <div class="msg" id="lg-msg" style="text-align:center"></div><div class="muted" id="lg-hint" style="font-size:12px"></div>
+  </div>
+  <div class="muted" style="margin-top:8px;font-size:11px;font-weight:600">М систем 2 · хувилбар 2.2.0</div>
+</div></div>
 
-  <section id="s-wait" class="center">
-    <h1>Бүртгэл хүлээн авлаа</h1>
-    <div>Админ таныг ажилтны жагсаалттай холбосны дараа систем нээгдэнэ. Түр хүлээнэ үү.</div>
-    <div class="sub" id="wt-phone"></div>
-    <button class="btn" id="wt-check">Дахин шалгах</button>
-    <button class="btn ghost" id="wt-out">Гарах</button>
-  </section>
+<div id="s-wait" class="login-bd scr"><div class="login-card">
+  <div class="login-logo"></div><div class="login-name">Бүртгэл хүлээн авлаа</div>
+  <div style="margin:10px 0">Админ таныг ажилтны жагсаалттай холбосны дараа систем нээгдэнэ. Түр хүлээнэ үү.</div><div class="muted" id="wt-phone"></div>
+  <button class="btn btn-p" id="wt-check" style="width:100%;margin-top:14px">Дахин шалгах</button><button class="btn" id="wt-out" style="width:100%;margin-top:8px">Гарах</button>
+</div></div>
 
-  <section id="s-main">
-    <header><div class="who"><b id="me-name"></b><span class="sub" id="me-org"></span></div><button class="btn ghost sm" id="me-out">Гарах</button></header>
-    <div class="seg scroll" id="tabs"></div>
+<div id="s-main" class="scr"><div id="app">
+  <div class="hdr">
+    <div class="logo"></div>
+    <div class="brand"><div class="brand-name">Морьтон Адууны Төв</div><div class="brand-sub"><span id="me-name"></span> · <span id="me-org"></span></div></div>
+    <select class="bsel" id="br-sel" aria-label="Салбар" hidden></select>
+    <div class="hdr-stats"><div class="hdr-stat"><div class="hdr-stat-n" id="hs-w">0</div><div class="hdr-stat-l">Хүлээлт</div></div><div class="hdr-stat"><div class="hdr-stat-n" id="hs-t">0</div><div class="hdr-stat-l">Өнөөдөр</div></div></div>
+    <button class="hdr-logout" id="me-out"><span class="hdr-logout-em">⏻</span><span class="hdr-logout-tx">Гарах</span></button>
+  </div>
+  <div class="body">
+    <nav class="sb" id="tabs"></nav>
+    <main class="main" id="main">
 
-    <div class="panel" id="p-wait"><div class="pull"></div><div class="list" id="wait-list"></div></div>
+      <section class="page" id="p-wait">
+        <div class="ph"><div class="ph-l"><div class="ph-title">⏳ Хүлээж байгаа</div><div class="ph-sub" id="wait-sub"></div></div><div class="ph-r"><button class="btn btn-p" id="wait-new">+ Бүртгэх</button></div></div>
+        <div class="two"><div class="card"><div class="ch">📋 Жагсаалт</div><div class="list scroll" id="wait-list"></div></div><div class="card"><div class="ch">📌 Дэлгэрэнгүй</div><div class="scroll" id="wait-det"></div></div></div>
+      </section>
 
-    <div class="panel" id="p-reg">
-      <div class="seg" id="rg-seg"><button data-m="new" class="on">Шинэ адуу</button><button data-m="old">Бүртгэлтэй адуу</button></div>
-      <div class="list">
-        <div class="two">
-          <div>
-            <div class="box" id="rg-new"><h3>Адуу, эзэн</h3><div class="grid">
-              <label>Адууны нэр *<input id="rg-hname" autocomplete="off"></label>
-              <label>Эзний нэр *<input id="rg-oname" autocomplete="off"></label>
-              <label>Утас *<input id="rg-phone" inputmode="tel" autocomplete="off"></label>
-              <label>Утас 2<input id="rg-phone2" inputmode="tel" autocomplete="off"></label>
-              <label>Нас<input id="rg-age" autocomplete="off"></label>
-              <label>Үүлдэр<input id="rg-breed" autocomplete="off"></label>
-              <label>Зүс<input id="rg-mark" autocomplete="off"></label>
-              <label>ИАБД дугаар<input id="rg-iabd" autocomplete="off"></label>
-              <label>Аймаг, хот<input id="rg-prov" autocomplete="off"></label>
-              <label>Сум, дүүрэг<input id="rg-soum" autocomplete="off"></label>
-            </div></div>
-            <div class="box" id="rg-old" hidden><h3>Адуугаа хайх</h3>
-              <input id="rg-q" type="search" placeholder="Адууны нэр, эзэн, утас, чип…" autocomplete="off">
-              <div id="rg-found" style="margin-top:8px"></div><div id="rg-picked"></div>
+      <section class="page" id="p-reg">
+        <div class="ph"><div class="ph-l"><div class="ph-title">🐴 Адуу бүртгэл</div><div class="ph-sub">Адуу, эзний мэдээллийг бүртгээд хүлээлэгт оруулна</div></div></div>
+        <div class="two"><div class="card">
+          <div class="tabs" id="rg-seg" style="margin-bottom:14px"><button class="tab active" data-m="new">Шинэ адуу</button><button class="tab" data-m="old">Бүртгэлтэй адуу</button></div>
+          <div id="rg-new">
+            <div class="ch">🐴 Адууны мэдээлэл</div>
+            <div class="fg r3">
+              <div class="fld"><label for="rg-hname">Зүс / нэр <span class="req">*</span></label><input class="inp" id="rg-hname" autocomplete="off"></div>
+              <div class="fld"><label for="rg-age">Нас</label><input class="inp" id="rg-age" autocomplete="off"></div>
+              <div class="fld"><label for="rg-breed">Үүлдэр</label><input class="inp" id="rg-breed" autocomplete="off"></div>
+              <div class="fld"><label for="rg-iabd">ИАБД дугаар</label><input class="inp" id="rg-iabd" autocomplete="off"></div>
+              <div class="fld"><label for="rg-mark">Тэмдэглэгээ</label><input class="inp" id="rg-mark" autocomplete="off"></div>
+            </div>
+            <div class="ch" style="margin-top:14px">👤 Эзний мэдээлэл</div>
+            <div class="fg r3">
+              <div class="fld"><label for="rg-oname">Эзний нэр <span class="req">*</span></label><input class="inp" id="rg-oname" autocomplete="off"></div>
+              <div class="fld"><label for="rg-phone">Утас <span class="req">*</span></label><input class="inp" id="rg-phone" inputmode="tel" autocomplete="off"></div>
+              <div class="fld"><label for="rg-phone2">Нэмэлт утас</label><input class="inp" id="rg-phone2" inputmode="tel" autocomplete="off"></div>
+              <div class="fld"><label for="rg-prov">Аймаг, хот</label><input class="inp" id="rg-prov" autocomplete="off"></div>
+              <div class="fld"><label for="rg-soum">Сум / дүүрэг</label><input class="inp" id="rg-soum" autocomplete="off"></div>
             </div>
           </div>
-          <div class="box stack"><h3>Үзлэгт бүртгэх</h3>
-            <label>Үзлэгийн хуудасны №<input id="rg-num" inputmode="numeric" autocomplete="off"></label>
-            <label>Зовиур, ирсэн шалтгаан *<textarea id="rg-sym" rows="3"></textarea></label>
-            <div><span class="sub">Яаралтай байдал</span><div class="seg" id="rg-urg" style="margin-top:3px"><button data-u="green" class="on">Энгийн</button><button data-u="yellow">Анхаарах</button><button data-u="red">Яаралтай</button></div></div>
-            <div class="msg" id="rg-msg"></div>
-            <button class="btn" id="rg-go" style="width:100%">Хүлээлэгт оруулах</button>
-          </div>
+          <div id="rg-old" hidden><div class="ch">🔎 Адуугаа хайх</div><input class="inp" id="rg-q" type="search" placeholder="Адууны нэр, эзэн, утас, чип…" autocomplete="off"><div class="list" id="rg-found" style="margin-top:8px"></div><div id="rg-picked"></div></div>
         </div>
-      </div>
-    </div>
+        <div class="card" style="border:1.5px solid var(--orange)">
+          <div class="ch">🔢 Үзлэгийн хуудас</div>
+          <div class="fg r2"><div class="fld" id="rg-br-f"><label for="rg-br">Салбар</label><select class="inp" id="rg-br"></select></div><div class="fld"><label for="rg-num">Дугаар <span class="req">*</span></label><input class="inp" id="rg-num" autocomplete="off" style="font-weight:800;font-size:16px"></div></div>
+          <div class="fld"><label for="rg-sym">Зовиур, ирсэн шалтгаан <span class="req">*</span></label><textarea class="inp" id="rg-sym" rows="3"></textarea></div>
+          <div class="fld" style="margin-top:10px"><label>Яаралтай байдал</label><div class="pick" id="rg-urg"><button data-u="green" class="on">🟢 Хэвийн</button><button data-u="yellow">🟡 Анхаарах</button><button data-u="red">🔴 Яаралтай</button></div></div>
+          <div class="msg" id="rg-msg"></div><div class="acts" style="margin-top:4px"><button class="btn btn-p" id="rg-go">✅ Хүлээлэгт оруулах</button></div>
+        </div></div>
+      </section>
 
-    <div class="panel" id="p-exam">
-      <div class="list">
-        <div class="box" id="ex-head" style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center"></div>
-        <div class="two">
-          <div>
-            <div class="box stack"><h3>Үзлэг</h3>
-              <div class="grid"><label>Үзсэн эмч *<select id="ex-doc"></select></label><label>Хамтарсан эмч<select id="ex-asst"></select></label></div>
-              <div class="grid4"><label>Халуун °C<input id="ex-temp" inputmode="decimal" autocomplete="off"></label><label>Пульс<input id="ex-pulse" inputmode="numeric" autocomplete="off"></label><label>Амьсгал<input id="ex-resp" inputmode="numeric" autocomplete="off"></label><label>Жин кг<input id="ex-wt" inputmode="decimal" autocomplete="off"></label></div>
-              <div><span class="sub">Шинж тэмдэг</span><div class="chips" id="ex-sym"></div></div>
-              <label>Асуумж (эзний хэлсэн зовиур)<textarea id="ex-anam" rows="2"></textarea></label>
-              <label>Онош *<textarea id="ex-dx" rows="2"></textarea></label>
-              <label>Эмчилгээ, зөвлөгөө<textarea id="ex-adv" rows="2"></textarea></label>
-            </div>
-          </div>
-          <div>
-            <div class="box"><h3>Үйлчилгээ <span class="tag" id="ex-total">0 ₮</span></h3><select id="ex-svc-add"></select><div id="ex-svcs" style="margin-top:8px"></div></div>
-            <div class="box"><h3>Эм</h3><div class="frow"><input id="ex-med-in" list="ex-med-dl" placeholder="Эмийн нэр" autocomplete="off"><button class="btn ghost sm" id="ex-med-add" type="button">Нэмэх</button></div><datalist id="ex-med-dl"></datalist><div id="ex-meds" style="margin-top:8px"></div></div>
-          </div>
+      <section class="page" id="p-exam"><div class="exam-wrap">
+        <div class="exam-bar"><div class="exam-bar-l" id="ex-head"></div><button class="btn btn-sm" id="ex-back">← Буцах</button></div>
+        <div class="card" id="ex-empty"><div class="empty"><div class="empty-em">🩺</div>Үзлэг эхлүүлэхийн тулд «Хүлээж байгаа» хэсгээс адуу сонгоно уу.</div></div>
+        <div id="ex-content" class="exam-wrap" hidden>
+          <div class="card"><div class="tabs" id="ex-tabs"><button class="tab active" data-e="doc">👨‍⚕️ Эмч</button><button class="tab" data-e="vis">📋 Үзлэг</button><button class="tab" data-e="svc">💊 Үйлчилгээ</button><button class="tab" data-e="note">📝 Зөвлөгөө, эм</button></div></div>
+          <div class="card etab" data-e="doc"><div class="ch">👨‍⚕️ Эмч сонгох</div><div class="fg r2"><div class="fld"><label for="ex-doc">Үзлэг хийсэн эмч <span class="req">*</span></label><select class="inp" id="ex-doc"></select></div><div class="fld"><label for="ex-asst">Хамтарсан эмч</label><select class="inp" id="ex-asst"></select></div></div><div class="fld"><label for="ex-anam">Анамнез (эзний хэлсэн зовиур)</label><textarea class="inp" id="ex-anam" rows="3"></textarea></div></div>
+          <div class="card etab" data-e="vis" hidden><div class="ch">📋 Үзлэгийн үзүүлэлт</div>
+            <div class="fg r4"><div class="fld"><label for="ex-temp">Темп (°C)</label><input class="inp" id="ex-temp" inputmode="decimal" autocomplete="off"></div><div class="fld"><label for="ex-pulse">Зүрхний цохилт</label><input class="inp" id="ex-pulse" inputmode="numeric" autocomplete="off"></div><div class="fld"><label for="ex-resp">Амьсгал</label><input class="inp" id="ex-resp" inputmode="numeric" autocomplete="off"></div><div class="fld"><label for="ex-wt">Жин (кг)</label><input class="inp" id="ex-wt" inputmode="decimal" autocomplete="off"></div></div>
+            <div class="fld"><label for="ex-dx">Онош <span class="req">*</span></label><textarea class="inp" id="ex-dx" rows="3"></textarea></div>
+            <div class="fld" style="margin-top:10px"><label>Шинж тэмдэг</label><div class="pick" id="ex-sym"></div></div></div>
+          <div class="card etab" data-e="svc" hidden><div class="ch">💊 Үйлчилгээ нэмэх</div><div class="two"><div><input class="inp" id="ex-svc-q" type="search" placeholder="🔍 Үйлчилгээ хайх…" autocomplete="off"><div class="svc-list" id="ex-svc-list" style="margin-top:8px;max-height:calc(100dvh - 485px);min-height:150px"></div></div><div><div class="k">Сонгогдсон</div><div id="ex-svcs"></div><div class="svc-total"><div>НИЙТ ДҮН:</div><div class="svc-total-amt" id="ex-total">0 ₮</div></div></div></div></div>
+          <div class="card etab" data-e="note" hidden><div class="two"><div><div class="ch">📝 Зөвлөгөө</div><div class="fld"><label for="ex-adv">Эмчилгээ, зөвлөгөө</label><textarea class="inp" id="ex-adv" rows="6"></textarea></div></div><div><div class="ch">💊 Эмийн жор</div><div style="display:flex;gap:8px"><input class="inp" id="ex-med-in" list="ex-med-dl" placeholder="Эм хайх…" autocomplete="off"><button class="btn" id="ex-med-add">Нэмэх</button></div><datalist id="ex-med-dl"></datalist><div id="ex-meds" style="margin-top:8px"></div></div></div></div>
+          <div class="card"><div class="msg" id="ex-msg" style="margin:0"></div><div class="acts" style="margin-top:0"><button class="btn" id="ex-release">↩ Хүлээлэг рүү буцаах</button><button class="btn" id="ex-save">💾 Хадгалах</button><button class="btn btn-g" id="ex-done">✅ Дуусгах</button></div></div>
         </div>
-      </div>
-      <div class="msg" id="ex-msg" style="flex:none"></div>
-      <div class="foot"><button class="btn ghost" id="ex-release">Буцаах</button><button class="btn ghost" id="ex-save">Хадгалах</button><button class="btn" id="ex-done">Дуусгах</button></div>
-    </div>
+      </div></section>
 
-    <div class="panel" id="p-dx"><div class="seg" id="dx-seg"></div><div class="pull"></div><div class="list" id="dx-list"></div></div>
+      <section class="page" id="p-lab">
+        <div class="ph"><div class="ph-l"><div class="ph-title">🧪 Шинжилгээ</div><div class="ph-sub">Үзлэг дуусахад шинжилгээний захиалга автоматаар үүснэ</div></div><div class="ph-r"><input class="inp" id="lb-q" type="search" placeholder="🔍 Адуу, эзэн, дугаар…" autocomplete="off" style="min-width:240px"></div></div>
+        <div class="tabs" id="lb-seg"></div>
+        <div class="two" style="--off:290px"><div class="card"><div class="ch">🧾 Захиалгууд</div><div class="list scroll" id="lb-list"></div></div><div class="card"><div class="ch">📌 Дэлгэрэнгүй</div><div class="scroll" id="lb-det"></div></div></div>
+      </section>
 
-    <div class="panel" id="p-hist">
-      <div class="frow"><input id="hi-from" type="date" aria-label="Эхлэх өдөр"><input id="hi-to" type="date" aria-label="Дуусах өдөр"></div>
-      <input id="hi-q" type="search" placeholder="Адуу, эзэн, утас, №, онош…" autocomplete="off" style="flex:none">
-      <div class="sub" id="hi-sum" style="flex:none"></div>
-      <div class="pull"></div><div class="list" id="hi-list"></div>
-    </div>
+      <section class="page" id="p-dx">
+        <div class="ph"><div class="ph-l"><div class="ph-title">👁️ Ахлах эмчийн хяналт</div><div class="ph-sub">Онош батлагдсаны дараа л үйлчлүүлэгчид өгөх хуудсанд хэвлэгдэнэ</div></div></div>
+        <div class="tabs" id="dx-seg"></div>
+        <div class="two" style="--off:290px"><div class="card"><div class="ch">🩺 Онош</div><div class="list scroll" id="dx-list"></div></div><div class="card"><div class="ch">📌 Дэлгэрэнгүй</div><div class="scroll" id="dx-det"></div></div></div>
+      </section>
 
-    <div class="panel" id="p-horse">
-      <input id="hs-q" type="search" placeholder="Адууны нэр, эзэн, утас, чип…" autocomplete="off">
-      <div class="list" id="hs-list"><div class="empty">Хайх үгээ бичнэ үү</div></div>
-    </div>
+      <section class="page" id="p-fin">
+        <div class="ph"><div class="ph-l"><div class="ph-title">💰 Санхүү</div><div class="ph-sub">Энэ системд дууссан үзлэгийн төлбөр. Хуучин системийн төлбөр энд орохгүй.</div></div></div>
+        <div class="tabs" id="fn-seg"><button class="tab active" data-m="unpaid">💳 Хүлээгдэж буй</button><button class="tab" data-m="paid">✅ Төлөгдсөн</button><button class="tab" data-m="sum">📊 Тойм</button></div>
+        <div class="card" style="padding:12px 16px"><div class="fg r3" style="margin:0"><div class="fld"><label for="fn-from">Огнооноос</label><input class="inp" type="date" id="fn-from"></div><div class="fld"><label for="fn-to">Огноо хүртэл</label><input class="inp" type="date" id="fn-to"></div><div class="fld" id="fn-q-f"><label for="fn-q">Хайх</label><input class="inp" type="search" id="fn-q" placeholder="Адуу, эзэн, утас, дугаар…" autocomplete="off"></div></div></div>
+        <div class="two" id="fn-two" style="--off:385px"><div class="card"><div class="ch">📋 Нэхэмжлэх <span class="ch-r" id="fn-n"></span></div><div class="list scroll" id="fn-list"></div></div><div class="card"><div class="ch">📌 Дэлгэрэнгүй</div><div class="scroll" id="fn-det"></div></div></div>
+        <div id="fn-sum" class="exam-wrap" hidden></div>
+      </section>
 
-    <div class="panel" id="p-dash">
-      <div class="seg" id="da-seg"><button data-m="today" class="on">Өнөөдөр</button><button data-m="week">7 хоног</button><button data-m="month">Энэ сар</button><button data-m="year">Энэ жил</button></div>
-      <div class="pull"></div><div class="list" id="da-body"></div>
-    </div>
+      <section class="page" id="p-hist">
+        <div class="ph"><div class="ph-l"><div class="ph-title">📋 Түүх</div><div class="ph-sub" id="hi-sum"></div></div></div>
+        <div class="card" style="padding:12px 16px"><div class="fg r3" style="margin:0"><div class="fld"><label for="hi-from">Огнооноос</label><input class="inp" type="date" id="hi-from"></div><div class="fld"><label for="hi-to">Огноо хүртэл</label><input class="inp" type="date" id="hi-to"></div><div class="fld"><label for="hi-q">Хайх</label><input class="inp" type="search" id="hi-q" placeholder="Адуу, эзэн, утас, дугаар, онош…" autocomplete="off"></div></div></div>
+        <div class="two" style="--off:330px"><div class="card"><div class="ch">📋 Үзлэгүүд</div><div class="list scroll" id="hi-list"></div></div><div class="card"><div class="ch">📌 Дэлгэрэнгүй</div><div class="scroll" id="hi-det"></div></div></div>
+      </section>
 
-    <div class="panel" id="p-admin"><div class="pull"></div><div class="list" id="ad-list">
-      <div class="box"><h3>Шинэ бүртгэл</h3><div id="ad-pending"></div></div>
-      <div class="box"><h3>Одоо байгаа дата</h3><div class="kv" id="ad-counts"></div></div>
-      <div class="box"><h3>Хуучин М системээс дата оруулах</h3>
-        <div class="sub">Хуучин системийн «Бүх дата татах» файлыг (moriton_full_backup_….json) сонгоно. Хуучин систем өөрчлөгдөхгүй. Дахин оруулахад давхардахгүй.</div>
-        <input type="file" id="im-file" accept=".json,application/json" style="margin-top:8px">
-        <div id="im-out"></div>
-      </div>
-    </div></div>
-  </section>
-</div>
-<div id="sheet"><div class="in"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1;min-width:0" id="sh-head"></div><button class="btn ghost sm" id="sh-x">Хаах</button></div><div class="list" id="sh-body"></div></div></div>
-<div id="ask"><div class="in"><div id="ask-t"></div><textarea id="ask-i" rows="2"></textarea><div class="acts"><button class="btn ghost" id="ask-no">Болих</button><button class="btn" id="ask-ok">Тийм</button></div></div></div>
+      <section class="page" id="p-horse">
+        <div class="ph"><div class="ph-l"><div class="ph-title">🔎 Адуу хайх</div><div class="ph-sub">Бүх салбарын адуу, өмнөх үзлэгийн түүх</div></div></div>
+        <input class="inp" id="hs-q" type="search" placeholder="🔍 Адууны нэр, эзэн, утас, чип…" autocomplete="off" style="background:#fff">
+        <div class="two" style="--off:270px"><div class="card"><div class="ch">🐴 Адуу</div><div class="list scroll" id="hs-list"></div></div><div class="card"><div class="ch">📋 Үзлэгийн түүх</div><div class="scroll" id="hs-det"></div></div></div>
+      </section>
+
+      <section class="page" id="p-dash">
+        <div class="ph"><div class="ph-l"><div class="ph-title">📊 Хяналтын самбар</div><div class="ph-sub" id="da-sub"></div></div></div>
+        <div class="tabs" id="da-seg"><button class="tab active" data-m="today">Өнөөдөр</button><button class="tab" data-m="week">7 хоног</button><button class="tab" data-m="month">Энэ сар</button><button class="tab" data-m="year">Энэ жил</button></div>
+        <div class="exam-wrap" id="da-body"></div>
+      </section>
+
+      <section class="page" id="p-admin">
+        <div class="ph"><div class="ph-l"><div class="ph-title">⚙️ Системийн тохиргоо</div><div class="ph-sub">Ажилтан, эрх, салбар, дата</div></div></div>
+        <div class="tabs" id="ad-seg"><button class="tab active" data-m="staff">👥 Ажилтан</button><button class="tab" data-m="link">🔑 Шинэ бүртгэл</button><button class="tab" data-m="data">🗄️ Дата</button></div>
+        <div class="two" id="ad-staff" style="--off:300px"><div class="card"><div class="ch">👥 Ажилтнууд <button class="btn btn-p btn-sm" id="st-new">+ Нэмэх</button></div><div class="tbl-wrap scroll"><table><thead><tr><th>Нэр</th><th>Эрх</th><th>Салбар</th><th>Нэвтрэлт</th></tr></thead><tbody id="st-list"></tbody></table></div></div>
+          <div class="card scroll" id="st-form" style="--off:245px"></div></div>
+        <div class="card" id="ad-link" hidden><div class="ch">🔑 Бүртгүүлээд хүлээж буй хүмүүс</div><div id="ad-pending"></div></div>
+        <div id="ad-data" class="two" hidden><div class="card"><div class="ch">Одоо байгаа дата</div><div class="rank" id="ad-counts" style="grid-template-columns:1fr auto"></div></div>
+          <div class="card"><div class="ch">Хуучин М системээс дата оруулах</div><div class="muted">Хуучин системийн «Бүх дата татах» файлыг (moriton_full_backup_….json) сонгоно. Хуучин систем өөрчлөгдөхгүй. Дахин оруулахад давхардахгүй.</div><input type="file" id="im-file" accept=".json,application/json" style="margin-top:10px"><div id="im-out"></div></div></div>
+      </section>
+    </main>
+  </div>
+</div></div>
+<div id="ask"><div class="card"><div id="ask-t"></div><textarea class="inp" id="ask-i" rows="2"></textarea><div class="acts"><button class="btn" id="ask-no">Болих</button><button class="btn btn-p" id="ask-ok">Тийм</button></div></div></div>
 <div id="toast" role="status"></div>
+<div id="print-area"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
-<script src="mt_transform.js?v=2.1.0"></script>
-<script src="app.js?v=2.1.0"></script>
+<script src="mt_transform.js?v=2.2.0"></script>
+<script src="app.js?v=2.2.0"></script>
+<script src="pages.js?v=2.2.0"></script>
 </body>
 </html>
